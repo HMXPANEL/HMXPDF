@@ -1087,4 +1087,38 @@
     <string name="docx_read_rate_value">%1$s×</string>
     <string name="docx_read_current">يُقرأ الآن: %1$s</string>
     <string name="docx_read_hint">تُستخدم الأصوات على الجهاز فقط. التحرير أو مغادرة الصفحة يوقف القراءة.</string>
+
+    <!-- Quick Preview -->
+    <string name="settings_quick_preview">معاينة سريعة</string>
+    <string name="settings_quick_preview_desc">افتح المستندات من التطبيقات الأخرى في بطاقة عائمة أولًا، مع بقاء التطبيق الذي أتيت منه ظاهرًا. أوقف هذا لفتحها مباشرة.</string>
+    <string name="quick_preview_close">إغلاق المعاينة</string>
+    <string name="quick_preview_more">خيارات إضافية</string>
+    <string name="quick_preview_loading">جارٍ تحضير المعاينة…</string>
+    <string name="quick_preview_share">مشاركة</string>
+    <string name="quick_preview_save_downloads">حفظ في التنزيلات</string>
+    <string name="quick_preview_open_with">فتح باستخدام</string>
+    <string name="quick_preview_open">فتح</string>
+    <string name="quick_preview_text_truncated">يتم عرض بداية هذا الملف. افتحه لرؤية كل شيء.</string>
+    <string name="quick_preview_password_title">كلمة المرور مطلوبة</string>
+    <string name="quick_preview_password_body">هذا المستند مقفل. افتحه لإدخال كلمة المرور.</string>
+    <string name="quick_preview_access_title">تعذّر الوصول إلى هذا الملف</string>
+    <string name="quick_preview_access_body">قد يكون التطبيق الذي شاركه قد سحب الوصول. جرّب فتحه مرة أخرى من ذلك التطبيق.</string>
+    <string name="quick_preview_too_large_title">كبير جدًا للمعاينة</string>
+    <string name="quick_preview_too_large_body">هذا الملف كبير. افتحه في العارض الكامل بدلًا من ذلك.</string>
+    <string name="quick_preview_unsupported_title">المعاينة غير متاحة</string>
+    <string name="quick_preview_unsupported_body">لا يستطيع HMX PDF رسم معاينة لهذا التنسيق. افتحه لمعرفة ما إذا كان العارض الكامل يدعمه.</string>
+    <string name="quick_preview_corrupt_title">يبدو أن هذا الملف تالف</string>
+    <string name="quick_preview_corrupt_body">تعذّرت قراءة المعاينة. افتحه لتجربة العارض الكامل.</string>
+    <string name="quick_preview_error_title">لم تنجح المعاينة</string>
+    <string name="quick_preview_error_body">حدث خطأ أثناء تحضير هذه المعاينة. افتحه في العارض الكامل للمتابعة.</string>
+    <string name="quick_preview_type_pdf">PDF</string>
+    <string name="quick_preview_type_image">صورة</string>
+    <string name="quick_preview_type_text">نص</string>
+    <string name="quick_preview_type_document">مستند</string>
+    <string name="quick_preview_pages">%1$d صفحات</string>
+    <string name="quick_preview_size_unknown">الحجم غير معروف</string>
+    <string name="quick_preview_saved">تم الحفظ في Downloads/HMXPDF</string>
+    <string name="quick_preview_save_failed">تعذّر حفظ نسخة</string>
+    <string name="quick_preview_share_unavailable">لا يوجد تطبيق يمكنه مشاركة هذا الملف</string>
+    <string name="quick_preview_open_failed">تعذّر على العارض الكامل فتح هذا الملف</string>
 </resources>

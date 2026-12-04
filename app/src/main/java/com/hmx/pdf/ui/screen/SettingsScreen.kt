@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.FileCopy
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.HighQuality
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
@@ -162,6 +163,7 @@ fun SettingsScreen(
     var keepOriginal by remember { mutableStateOf(AppSettingsManager.getKeepOriginal(context)) }
     var rememberRecentFiles by remember { mutableStateOf(AppSettingsManager.getRememberRecentFiles(context)) }
     var keepLocalCopies by remember { mutableStateOf(AppSettingsManager.getKeepLocalCopies(context)) }
+    var quickPreview by remember { mutableStateOf(AppSettingsManager.getQuickPreviewEnabled(context)) }
     var defaultQuality by remember { mutableFloatStateOf(AppSettingsManager.getDefaultQuality(context)) }
     LaunchedEffect(defaultQuality) {
         delay(300L)
@@ -448,6 +450,18 @@ fun SettingsScreen(
 
                     SettingsDivider(isLight)
                     SettingsSectionHeader(Icons.Rounded.Description, stringResource(R.string.settings_file_handling), ink, bottomPad = 8.dp)
+                    SettingsToggleRow(
+                        icon = Icons.Rounded.Visibility,
+                        title = stringResource(R.string.settings_quick_preview),
+                        desc = stringResource(R.string.settings_quick_preview_desc),
+                        checked = quickPreview,
+                        onCheckedChange = {
+                            quickPreview = it
+                            AppSettingsManager.setQuickPreviewEnabled(context, it)
+                        },
+                        backdrop = backdrop
+                    )
+                    SettingsDivider(isLight)
                     SettingsToggleRow(
                         icon = Icons.Rounded.Compress,
                         title = stringResource(R.string.settings_auto_compress),

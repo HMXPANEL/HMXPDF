@@ -1110,4 +1110,38 @@
     <string name="docx_read_rate_value">%1$s×</string>
     <string name="docx_read_current">A ler agora: %1$s</string>
     <string name="docx_read_hint">Apenas são usadas vozes do dispositivo. Editar ou sair da página para a leitura.</string>
+
+    <!-- Quick Preview -->
+    <string name="settings_quick_preview">Pré-visualização rápida</string>
+    <string name="settings_quick_preview_desc">Abra documentos de outras apps primeiro num cartão flutuante, com a app de origem ainda visível. Desative para os abrir diretamente.</string>
+    <string name="quick_preview_close">Fechar pré-visualização</string>
+    <string name="quick_preview_more">Mais opções</string>
+    <string name="quick_preview_loading">A preparar pré-visualização…</string>
+    <string name="quick_preview_share">Partilhar</string>
+    <string name="quick_preview_save_downloads">Guardar em Downloads</string>
+    <string name="quick_preview_open_with">Abrir com</string>
+    <string name="quick_preview_open">Abrir</string>
+    <string name="quick_preview_text_truncated">Está a mostrar o início deste ficheiro. Abra-o para ver tudo.</string>
+    <string name="quick_preview_password_title">Palavra-passe necessária</string>
+    <string name="quick_preview_password_body">Este documento está bloqueado. Abra-o para introduzir a palavra-passe.</string>
+    <string name="quick_preview_access_title">Não é possível aceder a este ficheiro</string>
+    <string name="quick_preview_access_body">A app que o partilhou pode ter retirado o acesso. Tente abri-lo novamente a partir dessa app.</string>
+    <string name="quick_preview_too_large_title">Demasiado grande para pré-visualizar</string>
+    <string name="quick_preview_too_large_body">Este ficheiro é grande. Abra-o no visualizador completo.</string>
+    <string name="quick_preview_unsupported_title">Pré-visualização indisponível</string>
+    <string name="quick_preview_unsupported_body">O HMX PDF não consegue desenhar uma pré-visualização deste formato. Abra-o para ver se o visualizador completo o suporta.</string>
+    <string name="quick_preview_corrupt_title">Este ficheiro parece estar danificado</string>
+    <string name="quick_preview_corrupt_body">Não foi possível ler a pré-visualização. Abra-o para experimentar o visualizador completo.</string>
+    <string name="quick_preview_error_title">A pré-visualização falhou</string>
+    <string name="quick_preview_error_body">Algo correu mal ao preparar esta pré-visualização. Abra-o no visualizador completo para continuar.</string>
+    <string name="quick_preview_type_pdf">PDF</string>
+    <string name="quick_preview_type_image">Imagem</string>
+    <string name="quick_preview_type_text">Texto</string>
+    <string name="quick_preview_type_document">Documento</string>
+    <string name="quick_preview_pages">%1$d páginas</string>
+    <string name="quick_preview_size_unknown">Tamanho desconhecido</string>
+    <string name="quick_preview_saved">Guardado em Downloads/HMXPDF</string>
+    <string name="quick_preview_save_failed">Não foi possível guardar uma cópia</string>
+    <string name="quick_preview_share_unavailable">Nenhuma app pode partilhar este ficheiro</string>
+    <string name="quick_preview_open_failed">O visualizador completo não conseguiu abrir este ficheiro</string>
 </resources>

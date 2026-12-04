@@ -101,7 +101,7 @@ configuration, signing config, package id or version metadata was changed.
 | Preserve legal/app id/signing/version | Untouched |
 | Tests | 27 new JVM tests; existing suites untouched |
 | No local Gradle/APK build | CI only |
-| No force push/history rewrite/branch deletion | None |
+| No force push/history rewrite/branch deletion on `HMXPANEL/HMXPDF` | None; the fork's own `release/hmxpdf-2.1.1-build` was fast-forwarded once to register Actions and is not the delivery branch |
 | No secrets | None added |
 | No release published | None |
 
@@ -188,7 +188,9 @@ verified artifact is attached to the fork run. No APK was published as a release
 - No write to the caller's original document.
 - No change to application id, package, signing, keystore, `versionCode`, `versionName`, release
   configuration, release guard or CI checks.
-- No force push, history rewrite, branch deletion, secret, or release publication.
+- No force push, history rewrite or branch deletion on `HMXPANEL/HMXPDF`. One fast-forward was
+  applied to the fork's own `release/hmxpdf-2.1.1-build` branch to register the Actions workflow;
+  the target repository's branches were untouched. No secret or release publication.
 - `main` was not modified; all work is on `feature/hmxpdf-quick-preview`.
 - Because push access to `HMXPANEL/HMXPDF` is denied, the branch lives in a fork
   (`tanishka1233/HMXPDF-quick-preview`) and is proposed through PR #1. The PR targets

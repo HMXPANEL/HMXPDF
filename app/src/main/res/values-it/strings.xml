@@ -1117,4 +1117,38 @@
     <string name="docx_read_rate_value">%1$s×</string>
     <string name="docx_read_current">In lettura: %1$s</string>
     <string name="docx_read_hint">Si usano solo voci sul dispositivo. Modificare o uscire dalla pagina interrompe la lettura.</string>
+
+    <!-- Quick Preview -->
+    <string name="settings_quick_preview">Anteprima rapida</string>
+    <string name="settings_quick_preview_desc">Apri i documenti delle altre app prima in una scheda flottante, con l\'app di origine ancora visibile. Disattiva per aprirli direttamente.</string>
+    <string name="quick_preview_close">Chiudi anteprima</string>
+    <string name="quick_preview_more">Altre opzioni</string>
+    <string name="quick_preview_loading">Preparazione anteprima…</string>
+    <string name="quick_preview_share">Condividi</string>
+    <string name="quick_preview_save_downloads">Salva in Download</string>
+    <string name="quick_preview_open_with">Apri con</string>
+    <string name="quick_preview_open">Apri</string>
+    <string name="quick_preview_text_truncated">È mostrato l\'inizio di questo file. Aprilo per vedere tutto.</string>
+    <string name="quick_preview_password_title">Password richiesta</string>
+    <string name="quick_preview_password_body">Questo documento è bloccato. Aprilo per inserire la password.</string>
+    <string name="quick_preview_access_title">Impossibile accedere a questo file</string>
+    <string name="quick_preview_access_body">L\'app che l\'ha condiviso potrebbe aver revocato l\'accesso. Prova ad aprirlo di nuovo da quell\'app.</string>
+    <string name="quick_preview_too_large_title">Troppo grande per l\'anteprima</string>
+    <string name="quick_preview_too_large_body">Questo file è grande. Aprilo nel visualizzatore completo.</string>
+    <string name="quick_preview_unsupported_title">Anteprima non disponibile</string>
+    <string name="quick_preview_unsupported_body">HMX PDF non può disegnare un\'anteprima di questo formato. Aprilo per verificare se il visualizzatore completo lo supporta.</string>
+    <string name="quick_preview_corrupt_title">Questo file sembra danneggiato</string>
+    <string name="quick_preview_corrupt_body">Non è stato possibile leggere l\'anteprima. Aprilo per provare il visualizzatore completo.</string>
+    <string name="quick_preview_error_title">Anteprima non riuscita</string>
+    <string name="quick_preview_error_body">Qualcosa è andato storto durante la preparazione. Aprilo nel visualizzatore completo per continuare.</string>
+    <string name="quick_preview_type_pdf">PDF</string>
+    <string name="quick_preview_type_image">Immagine</string>
+    <string name="quick_preview_type_text">Testo</string>
+    <string name="quick_preview_type_document">Documento</string>
+    <string name="quick_preview_pages">%1$d pagine</string>
+    <string name="quick_preview_size_unknown">Dimensione sconosciuta</string>
+    <string name="quick_preview_saved">Salvato in Downloads/HMXPDF</string>
+    <string name="quick_preview_save_failed">Impossibile salvare una copia</string>
+    <string name="quick_preview_share_unavailable">Nessuna app può condividere questo file</string>
+    <string name="quick_preview_open_failed">Il visualizzatore completo non è riuscito ad aprire il file</string>
 </resources>

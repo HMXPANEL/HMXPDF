@@ -1112,4 +1112,38 @@
     <string name="docx_read_rate_value">%1$s×</string>
     <string name="docx_read_current">Leyendo ahora: %1$s</string>
     <string name="docx_read_hint">Solo se usan voces del dispositivo. Editar o salir de la página detiene la lectura.</string>
+
+    <!-- Quick Preview -->
+    <string name="settings_quick_preview">Vista previa rápida</string>
+    <string name="settings_quick_preview_desc">Abre documentos de otras apps primero en una tarjeta flotante, con la app de origen aún visible. Desactívalo para abrirlos directamente.</string>
+    <string name="quick_preview_close">Cerrar vista previa</string>
+    <string name="quick_preview_more">Más opciones</string>
+    <string name="quick_preview_loading">Preparando vista previa…</string>
+    <string name="quick_preview_share">Compartir</string>
+    <string name="quick_preview_save_downloads">Guardar en Descargas</string>
+    <string name="quick_preview_open_with">Abrir con</string>
+    <string name="quick_preview_open">Abrir</string>
+    <string name="quick_preview_text_truncated">Se muestra el principio de este archivo. Ábrelo para verlo todo.</string>
+    <string name="quick_preview_password_title">Se necesita contraseña</string>
+    <string name="quick_preview_password_body">Este documento está bloqueado. Ábrelo para introducir la contraseña.</string>
+    <string name="quick_preview_access_title">No se puede acceder a este archivo</string>
+    <string name="quick_preview_access_body">Puede que la app que lo compartió haya retirado el acceso. Intenta abrirlo de nuevo desde esa app.</string>
+    <string name="quick_preview_too_large_title">Demasiado grande para la vista previa</string>
+    <string name="quick_preview_too_large_body">Este archivo es grande. Ábrelo en el visor completo.</string>
+    <string name="quick_preview_unsupported_title">Vista previa no disponible</string>
+    <string name="quick_preview_unsupported_body">HMX PDF no puede dibujar una vista previa de este formato. Ábrelo para comprobar si el visor completo lo admite.</string>
+    <string name="quick_preview_corrupt_title">Este archivo parece dañado</string>
+    <string name="quick_preview_corrupt_body">No se pudo leer la vista previa. Ábrelo para probar el visor completo.</string>
+    <string name="quick_preview_error_title">La vista previa no funcionó</string>
+    <string name="quick_preview_error_body">Algo salió mal al preparar esta vista previa. Ábrelo en el visor completo para continuar.</string>
+    <string name="quick_preview_type_pdf">PDF</string>
+    <string name="quick_preview_type_image">Imagen</string>
+    <string name="quick_preview_type_text">Texto</string>
+    <string name="quick_preview_type_document">Documento</string>
+    <string name="quick_preview_pages">%1$d páginas</string>
+    <string name="quick_preview_size_unknown">Tamaño desconocido</string>
+    <string name="quick_preview_saved">Guardado en Downloads/HMXPDF</string>
+    <string name="quick_preview_save_failed">No se pudo guardar una copia</string>
+    <string name="quick_preview_share_unavailable">Ninguna app puede compartir este archivo</string>
+    <string name="quick_preview_open_failed">El visor completo no pudo abrir este archivo</string>
 </resources>

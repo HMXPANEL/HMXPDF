@@ -100,7 +100,10 @@ open class MainActivity : ComponentActivity() {
         // editor, .docx → the Word editor, everything else → the PDF viewer. Use the intent MIME
         // and the URI's own suffix only: querying OpenableColumns here blocks the first frame on
         // the provider, and every viewer resolves the display name off the main thread anyway.
-        val incomingName = incomingPdfUri?.lastPathSegment
+        // Quick Preview forwards the provider's resolved display name in EXTRA_TITLE; prefer it so
+        // an opaque content id never becomes the document name in the viewer or Recents.
+        val incomingName = intent?.getStringExtra(Intent.EXTRA_TITLE)?.takeIf { it.isNotBlank() }
+            ?: incomingPdfUri?.lastPathSegment
         val incomingKind = if (incomingPdfUri != null) {
             com.hmx.pdf.utils.docKindOf(incomingName, intent?.type)
         } else null
@@ -130,7 +133,7 @@ open class MainActivity : ComponentActivity() {
             DocsApp(
                 shortcutRoute = effectiveRoute,
                 incomingPdfUri = incomingPdfUri,
-                incomingDocumentName = null,
+                incomingDocumentName = intent?.getStringExtra(Intent.EXTRA_TITLE)?.takeIf { it.isNotBlank() },
                 documentWindow = isDocumentWindow
             )
         }
@@ -169,12 +172,18 @@ open class MainActivity : ComponentActivity() {
         ).any(lower::contains)
         return mimeType == null ||
             mimeType == "application/pdf" ||
+            mimeType == "application/rtf" ||
+            mimeType == "application/vnd.ms-powerpoint" ||
+            mimeType == "application/vnd.oasis.opendocument.text" ||
+            mimeType == "application/vnd.oasis.opendocument.spreadsheet" ||
+            mimeType == "application/vnd.oasis.opendocument.presentation" ||
             mimeType?.startsWith("image/") == true ||
             mimeType?.startsWith("text/") == true ||
             mimeType?.contains("word", ignoreCase = true) == true ||
             mimeType?.contains("excel", ignoreCase = true) == true ||
             mimeType?.contains("spreadsheet", ignoreCase = true) == true ||
             mimeType?.contains("presentation", ignoreCase = true) == true ||
+            mimeType?.contains("opendocument", ignoreCase = true) == true ||
             supportedExtension
     }
 

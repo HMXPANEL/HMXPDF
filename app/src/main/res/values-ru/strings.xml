@@ -1117,4 +1117,38 @@
     <string name="docx_read_rate_value">%1$s×</string>
     <string name="docx_read_current">Сейчас читается: %1$s</string>
     <string name="docx_read_hint">Используются только голоса на устройстве. Редактирование или уход со страницы останавливает чтение.</string>
+
+    <!-- Quick Preview -->
+    <string name="settings_quick_preview">Быстрый просмотр</string>
+    <string name="settings_quick_preview_desc">Сначала открывайте документы из других приложений в плавающей карточке, а приложение-источник остаётся видимым. Отключите, чтобы открывать их сразу.</string>
+    <string name="quick_preview_close">Закрыть просмотр</string>
+    <string name="quick_preview_more">Дополнительно</string>
+    <string name="quick_preview_loading">Подготовка просмотра…</string>
+    <string name="quick_preview_share">Поделиться</string>
+    <string name="quick_preview_save_downloads">Сохранить в Загрузки</string>
+    <string name="quick_preview_open_with">Открыть с помощью</string>
+    <string name="quick_preview_open">Открыть</string>
+    <string name="quick_preview_text_truncated">Показано начало файла. Откройте его, чтобы увидеть всё.</string>
+    <string name="quick_preview_password_title">Требуется пароль</string>
+    <string name="quick_preview_password_body">Документ заблокирован. Откройте его, чтобы ввести пароль.</string>
+    <string name="quick_preview_access_title">Нет доступа к файлу</string>
+    <string name="quick_preview_access_body">Приложение, поделившееся файлом, могло отозвать доступ. Попробуйте снова открыть его из этого приложения.</string>
+    <string name="quick_preview_too_large_title">Слишком большой для просмотра</string>
+    <string name="quick_preview_too_large_body">Этот файл большой. Откройте его в полном просмотрщике.</string>
+    <string name="quick_preview_unsupported_title">Просмотр недоступен</string>
+    <string name="quick_preview_unsupported_body">HMX PDF не может показать этот формат. Откройте файл, чтобы проверить поддержку в полном просмотрщике.</string>
+    <string name="quick_preview_corrupt_title">Похоже, файл повреждён</string>
+    <string name="quick_preview_corrupt_body">Не удалось прочитать просмотр. Откройте файл в полном просмотрщике.</string>
+    <string name="quick_preview_error_title">Не удалось показать просмотр</string>
+    <string name="quick_preview_error_body">При подготовке просмотра произошла ошибка. Откройте файл в полном просмотрщике.</string>
+    <string name="quick_preview_type_pdf">PDF</string>
+    <string name="quick_preview_type_image">Изображение</string>
+    <string name="quick_preview_type_text">Текст</string>
+    <string name="quick_preview_type_document">Документ</string>
+    <string name="quick_preview_pages">%1$d стр.</string>
+    <string name="quick_preview_size_unknown">Размер неизвестен</string>
+    <string name="quick_preview_saved">Сохранено в Downloads/HMXPDF</string>
+    <string name="quick_preview_save_failed">Не удалось сохранить копию</string>
+    <string name="quick_preview_share_unavailable">Нет приложения для отправки этого файла</string>
+    <string name="quick_preview_open_failed">Полный просмотрщик не смог открыть файл</string>
 </resources>

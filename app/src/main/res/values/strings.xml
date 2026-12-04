@@ -1115,4 +1115,38 @@
     <string name="docx_read_rate_value">%1$s×</string>
     <string name="docx_read_current">Now reading: %1$s</string>
     <string name="docx_read_hint">Only on-device voices are used. Editing or leaving the page stops reading.</string>
+
+    <!-- Quick Preview -->
+    <string name="settings_quick_preview">Quick Preview</string>
+    <string name="settings_quick_preview_desc">Open documents from other apps in a floating card first, with the app you came from still visible. Turn off to open them directly.</string>
+    <string name="quick_preview_close">Close preview</string>
+    <string name="quick_preview_more">More options</string>
+    <string name="quick_preview_loading">Preparing preview…</string>
+    <string name="quick_preview_share">Share</string>
+    <string name="quick_preview_save_downloads">Save to Downloads</string>
+    <string name="quick_preview_open_with">Open with</string>
+    <string name="quick_preview_open">Open</string>
+    <string name="quick_preview_text_truncated">Showing the beginning of this file. Open it to see everything.</string>
+    <string name="quick_preview_password_title">Password required</string>
+    <string name="quick_preview_password_body">This document is locked. Open it to enter the password.</string>
+    <string name="quick_preview_access_title">Can\'t reach this file</string>
+    <string name="quick_preview_access_body">The app that shared it may have withdrawn access. Try opening it again from that app.</string>
+    <string name="quick_preview_too_large_title">Too large to preview</string>
+    <string name="quick_preview_too_large_body">This file is big. Open it in the full viewer instead.</string>
+    <string name="quick_preview_unsupported_title">Preview not available</string>
+    <string name="quick_preview_unsupported_body">HMX PDF can\'t draw a preview of this format. Open it to see whether the full viewer supports it.</string>
+    <string name="quick_preview_corrupt_title">This file looks damaged</string>
+    <string name="quick_preview_corrupt_body">The preview couldn\'t be read. Open it to try the full viewer.</string>
+    <string name="quick_preview_error_title">Preview didn\'t work</string>
+    <string name="quick_preview_error_body">Something went wrong while preparing this preview. Open it in the full viewer to continue.</string>
+    <string name="quick_preview_type_pdf">PDF</string>
+    <string name="quick_preview_type_image">Image</string>
+    <string name="quick_preview_type_text">Text</string>
+    <string name="quick_preview_type_document">Document</string>
+    <string name="quick_preview_pages">%1$d pages</string>
+    <string name="quick_preview_size_unknown">Size unknown</string>
+    <string name="quick_preview_saved">Saved to Downloads/HMXPDF</string>
+    <string name="quick_preview_save_failed">Couldn\'t save a copy</string>
+    <string name="quick_preview_share_unavailable">No app can share this file</string>
+    <string name="quick_preview_open_failed">The full viewer couldn\'t open this file</string>
 </resources>

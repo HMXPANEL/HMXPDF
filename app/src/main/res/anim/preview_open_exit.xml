@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Keep the preview card still while the full document rises over it. Only the outgoing preview
+  window is faded; the incoming window uses the enter animation above.
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <alpha
+        android:duration="180"
+        android:fromAlpha="1.0"
+        android:toAlpha="1.0" />
+</set>

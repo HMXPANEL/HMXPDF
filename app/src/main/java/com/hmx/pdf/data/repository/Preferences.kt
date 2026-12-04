@@ -193,6 +193,12 @@ object SaveLocationManager {
  */
 object AppSettingsManager {
     private const val PREFS_NAME = "clearpdf_settings"
+    /**
+     * Quick Preview is on for everyone who has not chosen otherwise. The constant is public so the
+     * preview package and its tests share one source of truth instead of hardcoding `true`.
+     */
+    const val DEFAULT_QUICK_PREVIEW_ENABLED = true
+    private const val KEY_QUICK_PREVIEW = "quick_preview"
     private const val KEY_AUTO_COMPRESS = "auto_compress"
     private const val KEY_KEEP_ORIGINAL = "keep_original"
     private const val KEY_DEFAULT_QUALITY = "default_quality"
@@ -205,6 +211,16 @@ object AppSettingsManager {
 
     private fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    /**
+     * Whether a document handed over by another app opens in the floating Quick Preview first.
+     * Off means the app's original behaviour: straight into the full document window.
+     */
+    fun getQuickPreviewEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_QUICK_PREVIEW, DEFAULT_QUICK_PREVIEW_ENABLED)
+
+    fun setQuickPreviewEnabled(context: Context, value: Boolean) =
+        prefs(context).edit().putBoolean(KEY_QUICK_PREVIEW, value).apply()
 
     fun getShowWallpaper(context: Context): Boolean =
         prefs(context).getBoolean(KEY_SHOW_WALLPAPER, false)

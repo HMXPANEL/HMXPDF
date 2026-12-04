@@ -119,31 +119,39 @@ and the brief requires CI-only verification.
 | Run | Purpose | Status |
 |---|---|---|
 | [HMXPANEL PR #1](https://github.com/HMXPANEL/HMXPDF/pull/1) | Proposed change | Open |
-| [Target run 47287280205](https://github.com/HMXPANEL/HMXPDF/actions/runs/47287280205) | Official repo CI | `action_required` — first-time contributor approval; a maintainer must approve |
-| [Fork run 47287196813](https://github.com/tanishka1233/HMXPDF-quick-preview/actions/runs/47287196813) | Same commit, same workflow | `release-guard` failed at Gradle configuration; `build` job result recorded below |
+| [Target run 47288694975](https://github.com/HMXPANEL/HMXPDF/actions/runs/47288694975) | Official repo CI, head `329e1c0` | `action_required` — first-time contributor approval; a maintainer must approve |
+| [Fork run 47288724961](https://github.com/tanishka1233/HMXPDF-quick-preview/actions/runs/47288724961) | Same commit, same workflow | **success** (build + release-guard) |
 
-### Fork `release-guard` failure (not a code failure)
+### Fork `build` job — green
 
-The guard job failed before compilation with:
+| Step | Result |
+|---|---|
+| Run JVM unit tests (`testPlayDebugUnitTest :pdf-core:test :ocr-core:test --rerun-tasks`) | success, 3m12s |
+| Run Android lint (`lintPlayDebug`) | success, 0 errors (19 warnings, 2 hints; 72 errors/308 warnings/8 hints remain baseline-filtered) |
+| Build debug APK (`assemblePlayDebug`) | success, 2m29s |
+| Upload debug APK | success, `hmx-pdf-debug-apk`, 172,831,927 bytes |
+
+Artifact: https://github.com/tanishka1233/HMXPDF-quick-preview/actions/runs/47288724961/artifacts/15819992878
+
+### Earlier failure and fix (kept for accuracy)
+
+Run `47287196813` failed `lintPlayDebug` with eight `AppLinkUrlError`s on the canonical
+`macroEnabled` MIME spellings in both the VIEW and SEND filters:
 
 ```text
-Plugin [id: 'org.gradle.toolchains.foojay-resolver-convention', version: '1.0.0']
-was not found in any of the following sources:
-- Gradle Core Plugins
-- Included Builds
-- Plugin Repositories (could not resolve plugin artifact …)
-  Searched in: Google, MavenRepo, Gradle Central Plugin Repository
+AndroidManifest.xml:85: Error: Mime-type matching is case sensitive and should only use
+lower-case characters [AppLinkUrlError]
 ```
 
-This is plugin-portal resolution on the fork runner, not a preview compile/test/lint error. The
-same `settings.gradle.kts` is unchanged from the base branch, where CI is green. A re-run is the
-appropriate response; the guard assertions themselves never executed.
+Commit `329e1c0` keeps the canonical uppercase entries (Android matches MIME types
+case-sensitively) but marks those four entries `tools:ignore="AppLinkUrlError"` and adds their
+lower-case variants. Lint then passed with 0 errors. The same run's `release-guard` had a transient
+plugin-portal resolution failure for `org.gradle.toolchains.foojay-resolver-convention:1.0.0`
+(`settings.gradle.kts` unchanged from the green base branch); the two later runs passed the guard.
 
-### Fork `build` job
+### `release` job
 
-The `build` job runs the three commands above. Its final status is the authoritative
-compile/unit-test/lint/APK result for this commit. If it is green, the debug APK artifact is
-attached to the run; if it fails, the failure is reported in the PR rather than hidden.
+Skipped by design on a branch push. No release was published.
 
 ## 6. Manual device checklist (not executed here)
 
@@ -200,5 +208,5 @@ Android 10+ device and, for the legacy Downloads path, an Android 7–9 device/e
 - **Optional engine:** ODF/legacy Office preview coverage depends on the separately delivered
   LibreOffice engine; the honest failure path is tested by classification, not by installing the
   engine.
-- **Fork runner plugin resolution:** the guard job's failure is environmental; a re-run is needed
-  to obtain a clean guard result.
+- **Fork runner plugin resolution:** one early guard attempt failed transiently while resolving a
+  Gradle plugin; two later runs, including the final green run, passed the same guard.

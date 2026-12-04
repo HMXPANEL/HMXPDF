@@ -2,7 +2,8 @@
 
 **Branch:** `feature/hmxpdf-quick-preview`
 **Base:** `HMXPANEL/HMXPDF` `release/hmxpdf-2.1.1-build` (`0a458ac`)
-**Feature commit:** `734ecd8` (the docs and the empty CI-trigger commit follow it)
+**Feature commit:** `734ecd8`
+**Follow-up fixes:** `35df17e` (typeless Open hand-off), `329e1c0` (MIME-case lint)
 **Date:** 2026-12-04
 
 ## 1. Summary
@@ -144,19 +145,26 @@ there is exactly one "Open with HMXPDF" entry.
 ### CI
 
 - Target repository PR: https://github.com/HMXPANEL/HMXPDF/pull/1
-- Target CI run: https://github.com/HMXPANEL/HMXPDF/actions/runs/47287280205
+- Target CI run (latest commit): https://github.com/HMXPANEL/HMXPDF/actions/runs/47288694975
   → `action_required` (first-time-contributor approval; the maintainer must approve the run).
-- Fork CI run: https://github.com/tanishka1233/HMXPDF-quick-preview/actions/runs/47287196813
-  → see the test report for the final status. The `release-guard` job failed before compiling
-  because the fork runner could not resolve
-  `org.gradle.toolchains.foojay-resolver-convention:1.0.0` (infrastructure/plugin-portal
-  resolution, unrelated to the feature); the `build` job is the compile/lint/test gate.
+- Fork CI run (same commit `329e1c0`): https://github.com/tanishka1233/HMXPDF-quick-preview/actions/runs/47288724961
+  → **success**: `build` (unit tests 3m12s, lint, `assemblePlayDebug`) and `release-guard` both
+  green; the unsigned `release` job was skipped by design.
+- An earlier fork run (`47287196813`) failed `lintPlayDebug` with eight `AppLinkUrlError`s for the
+  canonical `macroEnabled` MIME spellings; `329e1c0` lists those entries with a scoped
+  `tools:ignore` and adds their lower-case variants, after which lint reports **0 errors**.
+  Its `release-guard` also hit a transient plugin-portal resolution failure; the re-run passed.
 
 ### APK
 
-The workflow produces a debug APK artifact on a successful `build` job. Because direct write
-access to `HMXPANEL/HMXPDF` is denied for the authenticated account, the verified artifact is
-attached to the fork run above. No APK was published as a release.
+The green fork run uploaded the debug APK artifact:
+
+- Artifact: `hmx-pdf-debug-apk` (172,831,927 bytes)
+- Download: https://github.com/tanishka1233/HMXPDF-quick-preview/actions/runs/47288724961/artifacts/15819992878
+  (GitHub sign-in required; artifacts expire).
+
+Because direct write access to `HMXPANEL/HMXPDF` is denied for the authenticated account, the
+verified artifact is attached to the fork run. No APK was published as a release.
 
 ## 9. Honest remaining gaps
 

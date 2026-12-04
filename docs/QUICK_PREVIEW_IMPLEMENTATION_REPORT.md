@@ -63,7 +63,7 @@ configuration, signing config, package id or version metadata was changed.
 | Caller stays visible | Transparent window, no system dim, app scrim only around the card |
 | Close/Back returns to caller | Scrim click, BackHandler, Close button, down drag, `finishQuietly()` |
 | Open launches existing experience | `ACTION_VIEW` to `DocumentActivity` with ClipData/EXTRA_TITLE/grant |
-| No permanent foreground service | No service in the preview path |
+| No permanent foreground service | The preview adds no service; optional Office conversion may use the existing isolated `OfficeEngineService` briefly, and nothing survives Close |
 | Compact floating card | 76 % height, 94 % width, max 640×720 dp, 30 dp corners, shadow |
 | Dim/blur | 0.32 light / 0.50 dark scrim; `FLAG_BLUR_BEHIND` on API 31+ when enabled |
 | Rounded corners/animation | `RoundedCornerShape(30.dp)`, `Animatable` rise/fold |

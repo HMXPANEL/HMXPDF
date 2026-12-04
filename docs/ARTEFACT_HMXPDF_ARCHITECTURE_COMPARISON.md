@@ -163,7 +163,10 @@ re-delivered intent does not parse twice. `onCleared` cancels the job and recycl
 ## 7. Security boundaries
 
 - **No overlay.** No `SYSTEM_ALERT_WINDOW`; the preview cannot draw over other apps.
-- **No service.** The activity is the whole lifecycle; nothing survives after Close.
+- **No new service.** The preview adds no service and no background work of its own; the activity
+  is the whole preview lifecycle. The optional Office engine, when installed, may use its existing
+  isolated `OfficeEngineService` for a conversion, but that is the engine's own bounded lifecycle,
+  not a preview service, and nothing survives Close.
 - **No network.** The `preview/` package has no HTTP/socket code and the default manifest has no
   `INTERNET` permission.
 - **No write to originals.** The preview never opens the source for write; Share/Save/Open-with

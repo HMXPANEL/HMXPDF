@@ -142,7 +142,7 @@ feature, **P2** quality/usability, **P3** polish.
 ## 6. Counts
 
 - Quick Preview behaviours audited: **13** (10 implemented, 3 partial/verification-bound).
-- Repository-level features audited: **21** (11 implemented, 8 partial, 1 not applicable,
+- Repository-level features audited: **20** (10 implemented, 8 partial, 1 not applicable,
   1 unverified).
 - Artefact files required by the brief and traced: `docs/quick-preview.md`,
   `preview/QuickPreviewActivity.kt`, `preview/QuickPreview.kt`, `AndroidManifest.xml`,

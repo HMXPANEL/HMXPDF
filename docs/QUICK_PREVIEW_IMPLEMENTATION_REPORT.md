@@ -42,13 +42,13 @@ permission is used by the preview path.
 | `app/src/main/java/com/hmx/pdf/MainActivity.kt` | Prefer `EXTRA_TITLE` as the document name; accept RTF/PPT/ODF/OpenDocument MIME when routing the hand-off |
 | `app/src/main/java/com/hmx/pdf/data/repository/Preferences.kt` | `DEFAULT_QUICK_PREVIEW_ENABLED`, `quick_preview` key, getter/setter |
 | `app/src/main/java/com/hmx/pdf/ui/screen/SettingsScreen.kt` | File handling toggle row with `Icons.Rounded.Visibility` |
-| `app/src/main/res/values/strings.xml` | 34 new strings |
-| `app/src/main/res/values-ar/strings.xml` | 34 new strings |
-| `app/src/main/res/values-es/strings.xml` | 34 new strings |
-| `app/src/main/res/values-it/strings.xml` | 34 new strings |
-| `app/src/main/res/values-pt/strings.xml` | 34 new strings |
-| `app/src/main/res/values-pt-rBR/strings.xml` | 34 new strings |
-| `app/src/main/res/values-ru/strings.xml` | 34 new strings |
+| `app/src/main/res/values/strings.xml` | 32 new strings |
+| `app/src/main/res/values-ar/strings.xml` | 32 new strings |
+| `app/src/main/res/values-es/strings.xml` | 32 new strings |
+| `app/src/main/res/values-it/strings.xml` | 32 new strings |
+| `app/src/main/res/values-pt/strings.xml` | 32 new strings |
+| `app/src/main/res/values-pt-rBR/strings.xml` | 32 new strings |
+| `app/src/main/res/values-ru/strings.xml` | 32 new strings |
 | `app/src/main/res/values/themes.xml` | `Theme.HMXPDF.QuickPreview` |
 | `app/src/main/res/values-night/themes.xml` | `Theme.HMXPDF.QuickPreview` (night) |
 

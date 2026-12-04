@@ -112,11 +112,13 @@ class QuickPreviewViewModel(application: Application) : AndroidViewModel(applica
                 // failures are final and copying would only waste time and disk.
                 val finalFailure = PreviewErrors.classify(failure)
                 if (finalFailure == PreviewFailureKind.PASSWORD ||
-                    finalFailure == PreviewFailureKind.ACCESS ||
-                    failure is FileNotFoundException
+                    finalFailure == PreviewFailureKind.ACCESS
                 ) {
                     throw failure
                 }
+                // A provider that cannot hand over a seekable descriptor often reports
+                // FileNotFoundException even though openInputStream works, so let the bounded
+                // fallback copy try; if it also fails, the original failure is rethrown below.
                 fallbackCopy = copyToTemp(app, uri, "pdf") ?: throw failure
                 document = viewer.open(app, Uri.fromFile(fallbackCopy))
             }

@@ -160,12 +160,15 @@ class QuickPreviewActivity : ComponentActivity() {
         }
         val ready = viewModel.state.value as? PreviewState.Ready
         val source = Uri.parse(accepted.uri)
-        val displayName = PreviewFileNames.sanitize(ready?.name ?: accepted.nameHint, "document")
+        // Only claim a name/type we actually resolved. If the provider gave neither, leaving the
+        // type unset is what preserves the old direct-open behaviour: MainActivity accepts a
+        // typeless document intent and lets the viewer resolve it, whereas a guessed
+        // "application/octet-stream" would make it look unsupported and drop the user on Home.
+        val displayName = (ready?.name ?: accepted.nameHint)
+            ?.let { PreviewFileNames.sanitize(it, "document") }
         val mime = ready?.mimeType
             ?.takeIf { it.isNotBlank() && it != "*/*" && !it.equals("application/octet-stream", ignoreCase = true) }
             ?: accepted.mimeType
-            ?: PreviewFileNames.mimeForName(displayName, null)
-            ?: "application/octet-stream"
 
         // Build a single-document intent instead of copying the original: SEND_MULTIPLE carries a
         // list the full viewer does not read, and a SEND intent often has no ClipData at all. A
@@ -173,10 +176,12 @@ class QuickPreviewActivity : ComponentActivity() {
         // full viewer's own activity record, so it survives this preview finishing.
         val target = Intent(Intent.ACTION_VIEW)
             .setClass(this, DocumentActivity::class.java)
-            .setDataAndType(source, mime)
             .apply {
-                clipData = ClipData.newRawUri(displayName, source)
-                putExtra(Intent.EXTRA_TITLE, displayName)
+                // setData/setType each clear the other, so set both together only when the type is
+                // a real, specific one.
+                if (mime != null) setDataAndType(source, mime) else setData(source)
+                clipData = ClipData.newRawUri(displayName ?: "document", source)
+                if (displayName != null) putExtra(Intent.EXTRA_TITLE, displayName)
                 addFlags(
                     Intent.FLAG_ACTIVITY_NEW_DOCUMENT or
                         Intent.FLAG_ACTIVITY_NEW_TASK or
